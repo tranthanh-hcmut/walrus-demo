@@ -1,0 +1,250 @@
+.app-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  overflow: hidden;
+}
+
+.header {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  width: 100vw;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.welcome {
+  text-align: center;
+  background: white;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.welcome h2 {
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+}
+
+.welcome p {
+  color: #666;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+.upload-section {
+  background: white;
+  padding: clamp(1.5rem, 4vw, 2rem);
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #333;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.form-group input[type="file"],
+.form-group input[type="text"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+.form-group input[type="file"]:focus,
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.form-group input:disabled,
+.form-group textarea:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.file-info {
+  margin-top: 0.5rem;
+  color: #4caf50;
+  font-weight: 500;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+}
+
+.mint-button {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.1s;
+}
+
+.mint-button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.mint-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.mint-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.result-container {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f0f7ff;
+  border-left: 4px solid #4caf50;
+  border-radius: 5px;
+}
+
+.result-container h3 {
+  margin-top: 0;
+  color: #4caf50;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+}
+
+.result-item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  word-break: break-all;
+}
+
+.result-item .label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.25rem;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+}
+
+.result-item code {
+  background: white;
+  padding: 0.75rem;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  color: #667eea;
+  font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+  border: 1px solid #e0e0e0;
+  overflow-x: auto;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem 0.5rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .main-content {
+    padding: 1rem 0.5rem;
+  }
+
+  .upload-section,
+  .welcome {
+    padding: 1.5rem 1rem;
+    margin: 0 0.5rem;
+  }
+
+  .form-group input[type="text"],
+  .form-group textarea,
+  .form-group input[type="file"] {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  .result-item code {
+    font-size: 0.75rem;
+    padding: 0.5rem;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.2rem;
+  }
+
+  .welcome h2 {
+    font-size: 1.3rem;
+  }
+
+  .upload-section,
+  .welcome {
+    max-width: 100%;
+    border-radius: 5px;
+  }
+
+  .mint-button {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+
